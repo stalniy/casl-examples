@@ -30,6 +30,7 @@ jobs:
               'fixtures/blog/**' \
               'packages/react-blog/**' \
               'packages/vue-blog/**' \
+              'packages/svelte-blog/**' \
               'packages/fastify-ucast-sql-blog/**' \
               'packages/ui-tests/**' \
               'pnpm-lock.yaml' \
@@ -54,6 +55,7 @@ jobs:
         app:
           - react-blog
           - vue-blog
+          - svelte-blog
     env:
       BLOG_APP: ${{ matrix.app }}
       IMPLEMENTATION: mikro

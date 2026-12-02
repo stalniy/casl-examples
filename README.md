@@ -16,6 +16,7 @@ Currently this repository contains the next examples:
 | [CASL Angular todo](./packages/angular-todo) | user roles in Todo app | [CASL Angular Todo] |
 | [CASL Vue todo](./packages/vue-todo)         | user roles in Todo app | [CASL Vue Todo] |
 | [CASL Vue blog](./packages/vue-blog)  | ACL in Blog app with REST API |  |
+| [CASL Svelte blog](./packages/svelte-blog)  | ACL in Blog app with REST API |  |
 | [CASL Express API](./packages/express-blog)  | ACL in REST API for Blog app |  |
 | [CASL FeathersJS API](./packages/feathersjs-blog)  | ACL in Feathers services for Blog app |  |
 | [CASL Fastify+Prisma API](./packages/fastify-prisma-blog)  | ACL in REST API for Blog app |  |

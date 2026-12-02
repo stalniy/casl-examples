@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@casl/ability": "^7.1.4",
+    "@casl/svelte": "^0.2.1",
     "svelte": "^5.7.0"
   },
   "devDependencies": {

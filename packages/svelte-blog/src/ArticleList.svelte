@@ -1,11 +1,13 @@
 <script lang="ts">
+  import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
-  import { ability, deleteArticle, errorMessage, listArticles, session } from './blog';
-  import type { ArticleSubject } from './blog';
+  import { deleteArticle, errorMessage, listArticles, session } from './blog';
+  import type { AppAbility, ArticleSubject } from './blog';
 
   let { onEdit }: { onEdit: (id: string) => void } = $props();
+  const { can } = useAbility<AppAbility>();
   let articles = $state.raw<ArticleSubject[]>([]);
-  let visibleArticles = $derived(articles.filter((article) => $ability.can('read', article)));
+  let visibleArticles = $derived(articles.filter((article) => can('read', article)));
   let loading = $state(true);
   let loadError = $state('');
   let deleteError = $state('');
@@ -27,7 +29,7 @@
   }
 
   async function removeArticle() {
-    if (!selected || !$ability.can('delete', selected) || deleting) return;
+    if (!selected || !can('delete', selected) || deleting) return;
     const { id } = selected;
     deleting = true;
 
@@ -58,10 +60,10 @@
         {#if article.createdBy}<p class="byline">{article.createdBy.email}</p>{/if}
         <p class="excerpt">{article.body}</p>
         <div class="article-actions">
-          {#if $ability.can('update', article)}
+          {#if can('update', article)}
             <button class="secondary" type="button" name="edit" onclick={() => onEdit(article.id)}>Edit</button>
           {/if}
-          {#if $ability.can('delete', article)}
+          {#if can('delete', article)}
             <button type="button" class="secondary" name="delete" onclick={() => confirmDelete(article)}>Delete</button>
           {/if}
         </div>

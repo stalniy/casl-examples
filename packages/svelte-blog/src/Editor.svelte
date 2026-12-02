@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
-  import { ability, errorMessage, loadArticle, saveArticle } from './blog';
-  import type { ArticleSubject } from './blog';
+  import { errorMessage, loadArticle, saveArticle } from './blog';
+  import type { AppAbility, ArticleSubject } from './blog';
 
   let { id, onSave }: { id?: string; onSave: () => void } = $props();
+  const { can } = useAbility<AppAbility>();
   let original = $state.raw<ArticleSubject | null>(null);
   let title = $state('');
   let body = $state('');
@@ -16,9 +18,9 @@
   let bodyError = $state('');
 
   let canSave = $derived(id
-    ? original !== null && $ability.can('update', original)
-    : $ability.can('create', 'Article'));
-  let canPublish = $derived($ability.can('publish', original ?? 'Article'));
+    ? original !== null && can('update', original)
+    : can('create', 'Article'));
+  let canPublish = $derived(can('publish', original ?? 'Article'));
 
   onMount(async () => {
     try {

@@ -1,9 +1,11 @@
 <script lang="ts">
+  import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
-  import { ability, errorMessage, loadArticle } from './blog';
-  import type { ArticleSubject } from './blog';
+  import { errorMessage, loadArticle } from './blog';
+  import type { AppAbility, ArticleSubject } from './blog';
 
   let { id }: { id: string } = $props();
+  const { can } = useAbility<AppAbility>();
   let article = $state.raw<ArticleSubject | null>(null);
   let error = $state('');
 
@@ -15,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <title>{article && $ability.can('read', article) ? article.title : 'Article'} | CASL Journal</title>
+  <title>{article && can('read', article) ? article.title : 'Article'} | CASL Journal</title>
 </svelte:head>
 
 <a href="/">← All articles</a>
@@ -23,7 +25,7 @@
   <p class="error" role="alert">{error}</p>
 {:else if !article}
   <p role="status">Loading article…</p>
-{:else if $ability.can('read', article)}
+{:else if can('read', article)}
   <article class="article-page">
     <h1>{article.title}</h1>
     {#if !article.published}<span class="draft-label">Draft</span>{/if}

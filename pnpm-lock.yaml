@@ -412,6 +412,9 @@ importers:
       '@casl/ability':
         specifier: ^7.1.4
         version: 7.1.4
+      '@casl/svelte':
+        specifier: ^0.2.1
+        version: 0.2.1(@casl/ability@7.1.4)(svelte@5.59.2)
       svelte:
         specifier: ^5.7.0
         version: 5.59.2
@@ -1338,6 +1341,12 @@ packages:
     peerDependencies:
       '@casl/ability': ^4.0.0 || ^5.1.0 || ^6.0.0 || ^7.0.0
       react: ^18.0.0 || ^19.0.0
+
+  '@casl/svelte@0.2.1':
+    resolution: {integrity: sha512-pXsmm6ODagyxoh2H8+gCcis6TaY//BtErI4Y6zWlZx8lVmj3vTM5aKT0Z4BJ7qcLMv6qPqh3R6YOWKpzVmVzMw==}
+    peerDependencies:
+      '@casl/ability': ^6.0.0 || ^7.0.0
+      svelte: ^5.7.0
 
   '@casl/vue@3.1.0':
     resolution: {integrity: sha512-vX7VHeanuQfH9hLHnOzFVETFILGbkQaVHh5xAg41EyDItSTGssREpsbdVQ4SVZ1V+0CpL/YPLTMbJj9nW6fGjw==}
@@ -8596,6 +8605,11 @@ snapshots:
     dependencies:
       '@casl/ability': 7.1.0
       react: 19.2.5
+
+  '@casl/svelte@0.2.1(@casl/ability@7.1.4)(svelte@5.59.2)':
+    dependencies:
+      '@casl/ability': 7.1.4
+      svelte: 5.59.2
 
   '@casl/vue@3.1.0(@casl/ability@7.1.0)(vue@3.5.33(typescript@6.0.2))':
     dependencies:

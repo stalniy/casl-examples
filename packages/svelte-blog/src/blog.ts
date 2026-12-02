@@ -1,6 +1,6 @@
-import { createMongoAbility, subject } from '@casl/ability';
+import { subject } from '@casl/ability';
 import type { ForcedSubject, MongoAbility, RawRuleOf } from '@casl/ability';
-import { derived, get, writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 
 interface Article {
   id: string;
@@ -13,7 +13,7 @@ interface Article {
 
 export type ArticleSubject = Article & ForcedSubject<'Article'>;
 type Action = 'manage' | 'create' | 'read' | 'update' | 'delete' | 'publish';
-type AppAbility = MongoAbility<[Action, 'Article' | 'all' | ArticleSubject]>;
+export type AppAbility = MongoAbility<[Action, 'Article' | 'all' | ArticleSubject]>;
 
 interface Session {
   token: string;
@@ -23,7 +23,7 @@ interface Session {
 }
 
 const sessionKey = 'svelte-blog-session';
-const guestRules: RawRuleOf<AppAbility>[] = [
+export const guestRules: RawRuleOf<AppAbility>[] = [
   { action: 'read', subject: 'Article', conditions: { published: true } },
 ];
 
@@ -38,11 +38,6 @@ function readSession(): Session | null {
 
 const currentSession = writable(readSession());
 export const session = { subscribe: currentSession.subscribe };
-
-// Rebuild the ability when the session changes so Svelte rerenders permission checks.
-export const ability = derived(session, ($session) =>
-  createMongoAbility<AppAbility>($session?.rules ?? guestRules),
-);
 
 function setSession(value: Session | null) {
   currentSession.set(value);

@@ -2,7 +2,7 @@
 
 This example uses Svelte 5, Vite, and CASL to build a blog where guests can read published articles, writers can manage their own articles, and admins can manage all articles.
 
-[src/blog.ts](src/blog.ts) derives a CASL ability from the session's API-provided rules. Svelte updates the permission checks when the session changes. Article records are tagged with `subject('Article', item)` so CASL can evaluate conditions on individual articles. The API also enforces authorization on its own requests.
+[App.svelte](src/App.svelte) calls `provideAbility` from `@casl/svelte` and updates the shared ability with the session's API-provided rules or the guest rules. The article list, detail page, and editor call `useAbility` to react to permission changes. [blog.ts](src/blog.ts) tags article records with `subject('Article', item)` so CASL can evaluate conditions on individual articles. The API also enforces authorization on its own requests.
 
 ## Run locally
 

@@ -1,9 +1,16 @@
 <script lang="ts">
-  import { ability, logout, session } from './blog';
+  import { createMongoAbility } from '@casl/ability';
+  import { provideAbility } from '@casl/svelte';
+  import { onDestroy } from 'svelte';
+  import { guestRules, logout, session } from './blog';
+  import type { AppAbility } from './blog';
   import ArticleList from './ArticleList.svelte';
   import ArticlePage from './ArticlePage.svelte';
   import Editor from './Editor.svelte';
   import Login from './Login.svelte';
+
+  const { can, update } = provideAbility(createMongoAbility<AppAbility>());
+  onDestroy(session.subscribe((value) => update(value?.rules ?? guestRules)));
 
   let path = $state(window.location.pathname);
   let articleMatch = $derived(/^\/articles\/([^/]+)(\/edit)?\/?$/.exec(path));
@@ -33,7 +40,7 @@
     <div class="header-actions">
       {#if $session}
         <span id="user-email">{$session.email}</span>
-        {#if $ability.can('create', 'Article')}
+        {#if can('create', 'Article')}
           <a class="button" id="create-article" href="/articles/new">Add article</a>
         {/if}
         <button class="secondary" id="logout" type="button" onclick={signOut}>Logout</button>

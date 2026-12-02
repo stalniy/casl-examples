@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { errorMessage, login } from './blog';
+  import { goto } from '$app/navigation';
+  import { errorMessage } from '$lib/http';
+  import { login } from '$lib/session';
 
-  let { onLogin }: { onLogin: () => void } = $props();
   let email = $state('');
   let password = $state('');
   let emailError = $state('');
@@ -21,7 +22,7 @@
     submitting = true;
     try {
       await login(email.trim(), password);
-      onLogin();
+      await goto('/');
     } catch (cause) {
       error = errorMessage(cause);
     } finally {

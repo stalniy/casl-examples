@@ -1,8 +1,9 @@
 <script lang="ts">
   import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
-  import { errorMessage, loadArticle } from './blog';
-  import type { AppAbility, ArticleSubject } from './blog';
+  import type { AppAbility, ArticleSubject } from './ability';
+  import { loadArticle } from './articles';
+  import { errorMessage } from './http';
 
   let { id }: { id: string } = $props();
   const { can } = useAbility<AppAbility>();

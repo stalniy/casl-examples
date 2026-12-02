@@ -1,4 +1,4 @@
-import { svelte } from '@sveltejs/vite-plugin-svelte';
+import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig } from 'vite';
 
 const proxy = {
@@ -6,7 +6,7 @@ const proxy = {
 };
 
 export default defineConfig({
-  plugins: [svelte()],
+  plugins: [sveltekit()],
   server: { host: true, port: 8080, strictPort: true, proxy },
   preview: { host: true, port: 8080, strictPort: true, proxy },
 });

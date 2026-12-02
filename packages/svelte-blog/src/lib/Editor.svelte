@@ -1,10 +1,12 @@
 <script lang="ts">
+  import { goto } from '$app/navigation';
   import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
-  import { errorMessage, loadArticle, saveArticle } from './blog';
-  import type { AppAbility, ArticleSubject } from './blog';
+  import type { AppAbility, ArticleSubject } from './ability';
+  import { loadArticle, saveArticle } from './articles';
+  import { errorMessage } from './http';
 
-  let { id, onSave }: { id?: string; onSave: () => void } = $props();
+  let { id }: { id?: string } = $props();
   const { can } = useAbility<AppAbility>();
   let original = $state.raw<ArticleSubject | null>(null);
   let title = $state('');
@@ -54,7 +56,7 @@
         body: trimmedBody,
         ...(canPublish ? { published } : {}),
       }, id);
-      onSave();
+      await goto('/');
     } catch (error) {
       saveError = errorMessage(error);
     } finally {

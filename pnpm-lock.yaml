@@ -90,7 +90,7 @@ importers:
         version: 7.1.0
       '@casl/mongoose':
         specifier: ^9.1.0
-        version: 9.1.0(@casl/ability@7.1.0)(mongoose@9.11.4(socks@2.8.7))
+        version: 9.1.0(@casl/ability@7.1.0)(mongoose@9.12.2(socks@2.8.7))
       cors:
         specifier: ^2.8.5
         version: 2.8.6
@@ -104,8 +104,8 @@ importers:
         specifier: ^8.5.1
         version: 8.5.1
       mongoose:
-        specifier: ^9.11.4
-        version: 9.11.4(socks@2.8.7)
+        specifier: ^9.12.2
+        version: 9.12.2(socks@2.8.7)
       passport:
         specifier: ^0.4.1
         version: 0.4.1
@@ -266,7 +266,7 @@ importers:
         version: 7.1.3
       '@casl/mongoose':
         specifier: ^9.1.1
-        version: 9.1.1(@casl/ability@7.1.3)(mongoose@9.12.1(socks@2.8.7))
+        version: 9.1.1(@casl/ability@7.1.3)(mongoose@9.12.2(socks@2.8.7))
       '@feathersjs/errors':
         specifier: ^5.0.50
         version: 5.0.50
@@ -283,8 +283,8 @@ importers:
         specifier: ^9.0.3
         version: 9.0.3
       mongoose:
-        specifier: ^9.11.4
-        version: 9.12.1(socks@2.8.7)
+        specifier: ^9.12.2
+        version: 9.12.2(socks@2.8.7)
     devDependencies:
       '@types/cors':
         specifier: ^2.8.19
@@ -5688,33 +5688,6 @@ packages:
     resolution: {integrity: sha512-ZoS07RoFqpKYQwAk59qmrx8+jJHNHU30UjlU96QktiGn1ltvDr+vCznLX5DiUBLEpMAHatHNWV1nM/74ul66kA==}
     engines: {node: '>=20.19.0'}
 
-  mongodb@7.7.0:
-    resolution: {integrity: sha512-XG1xXEqyouAV8GCb3PuRaujofeXKpAJAPvXYWZgHl6Dz4QHSJ1nRLl0+GpqaLTwKvC0RFE9truOur34RNFY1nw==}
-    engines: {node: '>=20.19.0'}
-    peerDependencies:
-      '@aws-sdk/credential-providers': ^3.806.0
-      '@mongodb-js/zstd': ^7.0.0
-      gcp-metadata: ^7.0.1
-      kerberos: ^7.0.0
-      mongodb-client-encryption: ^7.2.0
-      snappy: ^7.3.2
-      socks: ^2.8.6
-    peerDependenciesMeta:
-      '@aws-sdk/credential-providers':
-        optional: true
-      '@mongodb-js/zstd':
-        optional: true
-      gcp-metadata:
-        optional: true
-      kerberos:
-        optional: true
-      mongodb-client-encryption:
-        optional: true
-      snappy:
-        optional: true
-      socks:
-        optional: true
-
   mongodb@7.8.0:
     resolution: {integrity: sha512-p2NKagbQ41+daACG/ZSvhTzeAo+DoEyWE9Cmpf/SyP3pTC43+X0mwKE/44PpKtCxp5wOxnXz+t2pXEZRSkt9Yg==}
     engines: {node: '>=20.19.0'}
@@ -5742,12 +5715,8 @@ packages:
       socks:
         optional: true
 
-  mongoose@9.11.4:
-    resolution: {integrity: sha512-+xME0fduXl1sWF+NZpJHZaNcwQSt+X2vbJ/h7GRSZ/ltLycAkGZSEABhzic0+q3IMF66KqF0viEE5+frchKCAQ==}
-    engines: {node: '>=20.19.0'}
-
-  mongoose@9.12.1:
-    resolution: {integrity: sha512-wPw1NKurTDShT+kr/JJvhdwPKIJkxFJv5GEbv++QahN8snPR9Fp/BFg6nQbbCyUHBB8DexwwlCQW6SfBD99QCg==}
+  mongoose@9.12.2:
+    resolution: {integrity: sha512-SoWBAJGaC7UJ8SCmsVd34kDmiq/lvyeENVTHTjR1ez+vyfY/cu/K5/uCgIoXA6pYV5yMAHM72sWVe6XuYYEqeA==}
     engines: {node: '>=20.19.0'}
 
   mpath@0.9.0:
@@ -6701,9 +6670,6 @@ packages:
   side-channel@1.1.0:
     resolution: {integrity: sha512-ZX99e6tRweoUXqR+VBrslhda51Nh5MTQwou5tnUDgbtyM0dBgmhEDtWGP/xbKn6hqfPRHujUNwz5fy/wbbhnpw==}
     engines: {node: '>= 0.4'}
-
-  sift@17.1.3:
-    resolution: {integrity: sha512-Rtlj66/b0ICeFzYTuNvX/EF1igRbbnGSvEyT79McoZa/DeGhMyC5pWKOEsZKnpkqtSeovd5FL/bjHWC3CIIvCQ==}
 
   sift@17.1.4:
     resolution: {integrity: sha512-/OIVvj9Ts1mFwTYzW09YODMPeIOnDoigMOvKSIN44OmaCyhuCH/05UPF45XW7Ax0snmzDzCzdlSYqvqsn8+sIg==}
@@ -8625,15 +8591,15 @@ snapshots:
       rxjs: 7.8.2
       tslib: 2.8.1
 
-  '@casl/mongoose@9.1.0(@casl/ability@7.1.0)(mongoose@9.11.4(socks@2.8.7))':
+  '@casl/mongoose@9.1.0(@casl/ability@7.1.0)(mongoose@9.12.2(socks@2.8.7))':
     dependencies:
       '@casl/ability': 7.1.0
-      mongoose: 9.11.4(socks@2.8.7)
+      mongoose: 9.12.2(socks@2.8.7)
 
-  '@casl/mongoose@9.1.1(@casl/ability@7.1.3)(mongoose@9.12.1(socks@2.8.7))':
+  '@casl/mongoose@9.1.1(@casl/ability@7.1.3)(mongoose@9.12.2(socks@2.8.7))':
     dependencies:
       '@casl/ability': 7.1.3
-      mongoose: 9.12.1(socks@2.8.7)
+      mongoose: 9.12.2(socks@2.8.7)
 
   '@casl/prisma@2.2.0(@casl/ability@7.1.0)(@prisma/client@6.19.0(prisma@6.19.0(typescript@4.9.5))(typescript@4.9.5))':
     dependencies:
@@ -12887,14 +12853,6 @@ snapshots:
       '@types/whatwg-url': 13.0.0
       whatwg-url: 14.2.0
 
-  mongodb@7.7.0(socks@2.8.7):
-    dependencies:
-      '@mongodb-js/saslprep': 1.6.3
-      bson: 7.3.4
-      mongodb-connection-string-url: 7.0.2
-    optionalDependencies:
-      socks: 2.8.7
-
   mongodb@7.8.0(socks@2.8.7):
     dependencies:
       '@mongodb-js/saslprep': 1.6.3
@@ -12903,25 +12861,7 @@ snapshots:
     optionalDependencies:
       socks: 2.8.7
 
-  mongoose@9.11.4(socks@2.8.7):
-    dependencies:
-      '@standard-schema/spec': 1.1.0
-      kareem: 3.4.1
-      mongodb: 7.7.0(socks@2.8.7)
-      mpath: 0.9.0
-      mquery: 6.0.1
-      ms: 2.1.3
-      sift: 17.1.3
-    transitivePeerDependencies:
-      - '@aws-sdk/credential-providers'
-      - '@mongodb-js/zstd'
-      - gcp-metadata
-      - kerberos
-      - mongodb-client-encryption
-      - snappy
-      - socks
-
-  mongoose@9.12.1(socks@2.8.7):
+  mongoose@9.12.2(socks@2.8.7):
     dependencies:
       '@standard-schema/spec': 1.1.0
       kareem: 3.4.1
@@ -13972,8 +13912,6 @@ snapshots:
       side-channel-list: 1.0.0
       side-channel-map: 1.0.1
       side-channel-weakmap: 1.0.2
-
-  sift@17.1.3: {}
 
   sift@17.1.4: {}
 

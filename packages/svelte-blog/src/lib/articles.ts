@@ -8,6 +8,7 @@ export interface Article {
   published: boolean;
   author: string;
   createdBy?: { email: string };
+  createdAt?: string;
 }
 
 type ArticleInput = Pick<Article, 'title' | 'body'> & Partial<Pick<Article, 'published'>>;

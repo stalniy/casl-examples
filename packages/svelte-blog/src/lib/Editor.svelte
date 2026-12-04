@@ -67,34 +67,21 @@
 
 <svelte:head><title>{id ? 'Edit article' : 'New article'} | CASL Journal</title></svelte:head>
 
-<h1>{id ? 'Edit article' : 'New article'}</h1>
-{#if loading}
-  <p role="status">Loading article…</p>
-{:else if loadError}
-  <p class="error" role="alert">{loadError}</p>
-  <a href="/">Back to articles</a>
-{:else if !canSave}
-  <p class="error" role="alert">{saveError || 'You do not have permission to save this article.'}</p>
-  <a href="/">Back to articles</a>
-{:else}
-  <form class="form-panel" onsubmit={submit}>
-    <div class="field">
-      <label for="title">Title</label>
-      <input id="title" name="title" bind:value={title} aria-invalid={!!titleError} />
-      {#if titleError}<p class="field-errors" role="alert">{titleError}</p>{/if}
-    </div>
-    <div class="field">
-      <label for="content">Content</label>
-      <textarea id="content" name="content" rows="12" bind:value={body} aria-invalid={!!bodyError}></textarea>
-      {#if bodyError}<p class="field-errors" role="alert">{bodyError}</p>{/if}
-    </div>
-    {#if canPublish}
-      <label class="publish-toggle"><input type="checkbox" name="published" bind:checked={published} /> Publish now</label>
-    {/if}
-    {#if saveError}<p class="error" role="alert">{saveError}</p>{/if}
-    <div class="form-actions">
-      <a class="button secondary" href="/">Back to articles</a>
-      <button type="submit" name="save" disabled={saving}>Save</button>
-    </div>
-  </form>
-{/if}
+<section class="editor-page">
+  <div class="page-intro"><span class="eyebrow">THE AUTHOR’S DESK</span><h1>{id ? 'Refine your perspective.' : 'Share what you know.'}</h1><p>A practical idea today could be someone’s breakthrough tomorrow.</p></div>
+  {#if loading}
+    <p role="status">Loading article…</p>
+  {:else if loadError}
+    <p class="field-errors" role="alert">{loadError}</p><a href="/">Back to articles</a>
+  {:else if !canSave}
+    <p class="field-errors" role="alert">{saveError || 'You do not have permission to save this article.'}</p><a href="/">Back to articles</a>
+  {:else}
+    <form class="editor-form form-panel" onsubmit={submit}>
+      <div class="field"><label for="title">Title</label><input id="title" name="title" bind:value={title} aria-invalid={!!titleError} />{#if titleError}<div class="field-errors" role="alert"><span>{titleError}</span></div>{/if}</div>
+      <div class="field"><label for="content">Content</label><textarea id="content" name="content" rows="12" bind:value={body} aria-invalid={!!bodyError}></textarea>{#if bodyError}<div class="field-errors" role="alert"><span>{bodyError}</span></div>{/if}</div>
+      {#if canPublish}<label class="toggle"><input type="checkbox" name="published" bind:checked={published} /><span>Publish now</span></label>{/if}
+      {#if saveError}<p class="field-errors" role="alert">{saveError}</p>{/if}
+      <div class="editor-actions"><a class="button-link button-secondary" href="/">Back to articles</a><button class="button" type="submit" name="save" disabled={saving}>Save</button></div>
+    </form>
+  {/if}
+</section>

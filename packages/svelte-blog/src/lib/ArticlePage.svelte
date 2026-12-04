@@ -3,6 +3,7 @@
   import { onMount } from 'svelte';
   import type { AppAbility, ArticleSubject } from './ability';
   import { loadArticle } from './articles';
+  import { formatDate } from './date';
   import { errorMessage } from './http';
 
   let { id }: { id: string } = $props();
@@ -17,22 +18,21 @@
   });
 </script>
 
-<svelte:head>
-  <title>{article && can('read', article) ? article.title : 'Article'} | CASL Journal</title>
-</svelte:head>
+<svelte:head><title>{article && can('read', article) ? article.title : 'Article'} | CASL Journal</title></svelte:head>
 
-<a href="/">← All articles</a>
-{#if error}
-  <p class="error" role="alert">{error}</p>
-{:else if !article}
-  <p role="status">Loading article…</p>
-{:else if can('read', article)}
-  <article class="article-page">
-    <h1>{article.title}</h1>
-    {#if !article.published}<span class="draft-label">Draft</span>{/if}
-    {#if article.createdBy}<p class="byline">{article.createdBy.email}</p>{/if}
-    <p class="article-body">{article.body}</p>
-  </article>
-{:else}
-  <p role="alert">You do not have permission to read this article.</p>
-{/if}
+<section class="reading-page">
+  <a href="/" class="text-link">← Back to the journal</a>
+  {#if error}
+    <p class="error" role="alert">{error}</p>
+  {:else if !article}
+    <p role="status">Loading article…</p>
+  {:else if can('read', article)}
+    <article>
+      <header class="reading-header"><span class="eyebrow">AUTHORIZATION / {article.published ? 'JOURNAL' : 'DRAFT'}</span><h1>{article.title}</h1><p>{article.createdBy?.email || 'CASL contributor'}{#if article.createdAt} · {formatDate(article.createdAt)}{/if}</p></header>
+      <p class="article-body">{article.body}</p>
+    </article>
+    <aside class="reading-note">Thoughtful permissions start with expressive rules. <a href="https://casl.js.org/">Build with CASL ↗</a></aside>
+  {:else}
+    <p role="alert">You do not have permission to read this article.</p>
+  {/if}
+</section>

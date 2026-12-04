@@ -120,15 +120,12 @@ async function waitForExistingArticleForm(page, article) {
 
 async function openHeaderAction(page, selector) {
   const action = page.locator(selector);
+  const menuButton = page.locator('.app-header [name="menu"]');
 
-  const isVisible = await action.isVisible().catch(() => false);
+  await expect(menuButton.or(action).first()).toBeVisible();
 
-  if (!isVisible) {
-    const menuButton = page.locator('.app-header [name="menu"]');
-
-    if (await menuButton.isVisible().catch(() => false)) {
-      await menuButton.click();
-    }
+  if (!(await action.isVisible())) {
+    await menuButton.click();
   }
 
   await action.waitFor({ state: 'visible' });

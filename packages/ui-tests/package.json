@@ -12,6 +12,7 @@
     "test.blog": "playwright test --project=blog-app",
     "test.blog.react": "PLAYWRIGHT_APP=react-blog playwright test --project=blog-app",
     "test.blog.vue": "PLAYWRIGHT_APP=vue-blog playwright test --project=blog-app",
+    "test.blog.svelte": "PLAYWRIGHT_APP=svelte-blog playwright test --project=blog-app",
     "test.blog.dev": "playwright test --project=blog-app --headed"
   },
   "repository": {

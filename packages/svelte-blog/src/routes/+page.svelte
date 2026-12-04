@@ -22,11 +22,18 @@
     return value.length > 250 ? `${value.slice(0, 200)}...` : value;
   }
 
+  async function loadArticles() {
+    try {
+      articles = await listArticles();
+    } catch (error) {
+      loadError = errorMessage(error);
+    } finally {
+      loading = false;
+    }
+  }
+
   onMount(() => {
-    listArticles()
-      .then((items) => { articles = items; })
-      .catch((error) => { loadError = errorMessage(error); })
-      .finally(() => { loading = false; });
+    void loadArticles();
   });
 
   function confirmDelete(article: ArticleSubject) {

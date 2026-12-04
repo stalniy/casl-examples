@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
   import { page } from '$app/state';
-  import { createAppAbility, guestRules } from '$lib/ability';
-  import { logout, session } from '$lib/session';
+  import { createAppAbility, guestRules } from '$lib/services/ability';
+  import { logout, session } from '$lib/stores/session';
   import { provideAbility } from '@casl/svelte';
   import { onDestroy } from 'svelte';
   import type { LayoutProps } from './$types';

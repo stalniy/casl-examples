@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import { errorMessage } from '$lib/http';
-  import { login } from '$lib/session';
+  import { errorMessage } from '$lib/services/http';
+  import { login } from '$lib/stores/session';
 
   let email = $state('');
   let password = $state('');

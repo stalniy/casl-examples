@@ -1,24 +1,28 @@
 <script lang="ts">
   import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
-  import type { AppAbility, ArticleSubject } from './ability';
-  import { loadArticle } from './articles';
-  import { formatDate } from './date';
-  import { errorMessage } from './http';
+  import type { AppAbility, ArticleSubject } from '../services/ability';
+  import { loadArticle } from '../services/articles';
+  import { formatDate } from '../utils/date';
+  import { errorMessage } from '../services/http';
 
   let { id }: { id: string } = $props();
   const { can } = useAbility<AppAbility>();
   let article = $state.raw<ArticleSubject | null>(null);
   let error = $state('');
 
-  onMount(() => {
-    loadArticle(id)
-      .then((item) => { article = item; })
-      .catch((cause) => { error = errorMessage(cause); });
+  onMount(async () => {
+    try {
+      article = await loadArticle(id);
+    } catch (cause) {
+      error = errorMessage(cause);
+    }
   });
 </script>
 
-<svelte:head><title>{article && can('read', article) ? article.title : 'Article'} | CASL Journal</title></svelte:head>
+<svelte:head>
+  <title>{article && can('read', article) ? article.title : 'Article'} | CASL Journal</title>
+</svelte:head>
 
 <section class="reading-page">
   <a href="/" class="text-link">← Back to the journal</a>

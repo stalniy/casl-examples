@@ -1,5 +1,5 @@
 import { subject } from '@casl/ability';
-import { requestWithSession } from './session';
+import { requestWithSession } from '../stores/session';
 
 export interface Article {
   id: string;

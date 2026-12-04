@@ -1,10 +1,10 @@
 <script lang="ts">
   import { goto } from '$app/navigation';
-  import type { AppAbility, ArticleSubject } from '$lib/ability';
-  import { deleteArticle, listArticles } from '$lib/articles';
-  import { formatDate } from '$lib/date';
-  import { errorMessage } from '$lib/http';
-  import { session } from '$lib/session';
+  import type { AppAbility, ArticleSubject } from '$lib/services/ability';
+  import { deleteArticle, listArticles } from '$lib/services/articles';
+  import { formatDate } from '$lib/utils/date';
+  import { errorMessage } from '$lib/services/http';
+  import { session } from '$lib/stores/session';
   import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
 

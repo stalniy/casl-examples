@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ArticlePage from '$lib/ArticlePage.svelte';
+  import ArticlePage from '$lib/components/ArticlePage.svelte';
   import type { PageProps } from './$types';
 
   let { params }: PageProps = $props();

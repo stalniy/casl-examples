@@ -2,9 +2,9 @@
   import { goto } from '$app/navigation';
   import { useAbility } from '@casl/svelte';
   import { onMount } from 'svelte';
-  import type { AppAbility, ArticleSubject } from './ability';
-  import { loadArticle, saveArticle } from './articles';
-  import { errorMessage } from './http';
+  import type { AppAbility, ArticleSubject } from '../services/ability';
+  import { loadArticle, saveArticle } from '../services/articles';
+  import { errorMessage } from '../services/http';
 
   let { id }: { id?: string } = $props();
   const { can } = useAbility<AppAbility>();

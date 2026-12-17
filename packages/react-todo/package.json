@@ -14,7 +14,7 @@
     "@types/react-dom": "^19.2.2",
     "@vitejs/plugin-react": "^4.7.0",
     "typescript": "5.9.3",
-    "vite": "^5.4.19"
+    "vite": "^6.4.6"
   },
   "scripts": {
     "start": "vite --host --port 8080",

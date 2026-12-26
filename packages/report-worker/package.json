@@ -1,0 +1,19 @@
+{
+  "name": "casl-report-worker",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.24.0 <25 || >=26.15.1 <27"
+  },
+  "volta": {
+    "node": "24.24.0"
+  },
+  "scripts": {
+    "test": "node --test report.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@casl/ability": "7.1.0",
+    "@primitivesystemsdev/first-worker": "0.23.0"
+  }
+}

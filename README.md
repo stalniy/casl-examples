@@ -11,6 +11,7 @@ Currently this repository contains the next examples:
 | Example                                      |  Description                              | Demo      |
 |----------------------------------------------|-------------------------------------------|-----------|
 | [CASL hello world](./packages/hello-world)   | hello world example to start playing with | [CASL HelloWorld]          |
+| [CASL report worker](./packages/report-worker) | Check team membership again before reading a completed report |  |
 | [CASL React todo](./packages/react-todo)     | user roles in Todo app | [CASL React Todo] |
 | [CASL React blog](./packages/react-blog)     | ACL in Blog app  with REST API |  |
 | [CASL Angular todo](./packages/angular-todo) | user roles in Todo app | [CASL Angular Todo] |
